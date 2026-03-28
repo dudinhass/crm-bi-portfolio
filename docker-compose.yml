@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  crm-pipeline:
+    build:
+      context: ./crm-pipeline
+      dockerfile: Dockerfile
+    container_name: crm_pipeline
+    command: python src/pipeline.py   # <-- garante que o pipeline rode
+    volumes:
+      - crm_data:/app/data
+    restart: "no"
+    networks:
+      - crm_network
+
+  bi-dashboard:
+    build:
+      context: ./bi-dashboard
+      dockerfile: Dockerfile
+    container_name: bi_dashboard
+    command: streamlit run src/dashboard.py --server.port=8501
+    ports:
+      - "8501:8501"
+    depends_on:
+      crm-pipeline:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    networks:
+      - crm_network
+    volumes:
+      - crm_data:/app/data
+
+volumes:
+  crm_data:
+    driver: local
+
+networks:
+  crm_network:
+    driver: bridge

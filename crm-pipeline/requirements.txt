@@ -1,0 +1,12 @@
+# Core automation
+playwright==1.44.0
+
+# Data processing
+pandas==2.2.2
+numpy==1.26.4
+
+# Database
+# sqlite3 is part of Python stdlib — no extra package needed
+
+# Utilities
+python-dotenv==1.0.1
